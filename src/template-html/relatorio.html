@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Relatório Semanal</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #1a1a2e;
+        padding: 24px 32px;
+        font-size: 12px;
+      }
+
+      .bank-block {
+        margin-bottom: 32px;
+        border: 1px solid #e2e2e8;
+        border-radius: 10px;
+        overflow: hidden;
+        page-break-inside: avoid;
+      }
+
+      /* ---------- HEADER ---------- */
+      .bank-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        color: #fff;
+      }
+
+      .bank-header .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .bank-header .brand img {
+        height: 28px;
+        width: 28px;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 6px;
+        padding: 3px;
+      }
+
+      .bank-header .period {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+
+      /* ---------- TABLE ---------- */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      thead th {
+        text-align: left;
+        font-size: 11px;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        color: #555;
+        padding: 10px 20px;
+        background: #f3f3f7;
+        border-bottom: 1px solid #e2e2e8;
+      }
+
+      thead th.col-valor {
+        text-align: right;
+      }
+
+      tbody td {
+        padding: 9px 20px;
+        border-bottom: 1px solid #f0f0f4;
+        vertical-align: top;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      td.col-valor {
+        text-align: right;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+
+      td.col-data {
+        white-space: nowrap;
+      }
+
+      td.col-class {
+        color: #555;
+        white-space: nowrap;
+      }
+
+      /* ---------- TOTAL ROW ---------- */
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 20px;
+        background: #eef0f5;
+      }
+
+      .total-row .label {
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        color: #333;
+      }
+
+      .total-row .value {
+        color: #fff;
+        font-weight: 700;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+
+      /* per-bank color hooks, set via inline style using bank.primaryColor */
+    </style>
+  </head>
+  <body>
+    <div class="bank-block">
+      <div class="bank-header" style="background: #0d1b4c">
+        <div class="brand">
+          <span>Safra</span>
+        </div>
+        <div class="period">📅 SEMANA DE 20/07 A 24/07/2026</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>📄 Descrição</th>
+            <th>📅 Data</th>
+            <th class="col-valor">💲 Valor</th>
+            <th>🏷️ Classificação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Transferência Sicoob</td>
+            <td class="col-data">20/07/2026</td>
+            <td class="col-valor">R$ 72.000,00</td>
+            <td class="col-class">Despesas Diversas</td>
+          </tr>
+
+          <tr>
+            <td>Kalunga - teclados USB 260839</td>
+            <td class="col-data">20/07/2026</td>
+            <td class="col-valor">R$ 183,75</td>
+            <td class="col-class">Material de Escritório/Informática</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="total-row">
+        <span class="label">TOTAL SAFRA</span>
+        <span class="value" style="background: #0d1b4c"> R$ 72.183,75 </span>
+      </div>
+    </div>
+
+    <div class="bank-block">
+      <div class="bank-header" style="background: #ec7000">
+        <div class="brand">
+          <span>Itaú</span>
+        </div>
+        <div class="period">📅 SEMANA DE 20/07 A 24/07/2026</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>📄 Descrição</th>
+            <th>📅 Data</th>
+            <th class="col-valor">💲 Valor</th>
+            <th>🏷️ Classificação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DARF COFINS</td>
+            <td class="col-data">24/07/2026</td>
+            <td class="col-valor">R$ 39.808,74</td>
+            <td class="col-class">COFINS</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="total-row">
+        <span class="label">TOTAL ITAÚ</span>
+        <span class="value" style="background: #ec7000"> R$ 39.808,74 </span>
+      </div>
+    </div>
+  </body>
+</html>
