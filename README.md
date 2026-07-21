@@ -78,3 +78,20 @@ npm run test:ui
 - vitest (utilizado para testes unitários)
 - supertest (utilizado para testes end two end)
 - prisma (utilizado como ORM)
+
+sudo apt-get install -y \
+  libatk1.0-0 \
+  libatk-bridge2.0-0 \
+  libcups2 \
+  libdrm2 \
+  libxkbcommon0 \
+  libxcomposite1 \
+  libxdamage1 \
+  libxfixes3 \
+  libxrandr2 \
+  libgbm1 \
+  libasound2 \
+  libpango-1.0-0 \
+  libcairo2 \
+  libnss3 \
+  libgtk-3-0

@@ -36,3 +36,23 @@ model Tasks {
   User    User   @relation(fields: [user_id], references: [id])
   user_id String
 }
+
+model PlanilhaSalva {
+  id         String      @id @default(uuid())
+  urlArquivo String
+  created_at DateTime    @default(now())
+  relatorio  Relatorio[]
+}
+
+model Relatorio {
+  id            String   @id @default(uuid())
+  valor         Decimal
+  descricao     String   @db.VarChar(200)
+  classificacao String   @db.VarChar(100)
+  data          DateTime
+  banco         String   @db.VarChar(100)
+  created_at    DateTime @default(now())
+
+  PlanilhaSalva PlanilhaSalva @relation(fields: [planilha_id], references: [id])
+  planilha_id   String
+}

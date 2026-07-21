@@ -136,12 +136,15 @@
     </style>
   </head>
   <body>
+    <% bancos.forEach(function(banco) { %>
     <div class="bank-block">
-      <div class="bank-header" style="background: #0d1b4c">
+      <div class="bank-header" style="background: <%= banco.cor %>">
         <div class="brand">
-          <span>Safra</span>
+          <span><%= banco.banco %></span>
         </div>
-        <div class="period">📅 SEMANA DE 20/07 A 24/07/2026</div>
+        <div class="period">
+          📅 SEMANA DE <%= periodoInicio %> A <%= periodoFim %>
+        </div>
       </div>
 
       <table>
@@ -154,59 +157,24 @@
           </tr>
         </thead>
         <tbody>
+          <% banco.itens.forEach(function(item) { %>
           <tr>
-            <td>Transferência Sicoob</td>
-            <td class="col-data">20/07/2026</td>
-            <td class="col-valor">R$ 72.000,00</td>
-            <td class="col-class">Despesas Diversas</td>
+            <td><%= item.descricao %></td>
+            <td class="col-data"><%= formatarData(item.data) %></td>
+            <td class="col-valor"><%= formatarMoeda(Number(item.valor)) %></td>
+            <td class="col-class"><%= item.classificacao %></td>
           </tr>
-
-          <tr>
-            <td>Kalunga - teclados USB 260839</td>
-            <td class="col-data">20/07/2026</td>
-            <td class="col-valor">R$ 183,75</td>
-            <td class="col-class">Material de Escritório/Informática</td>
-          </tr>
+          <% }); %>
         </tbody>
       </table>
 
       <div class="total-row">
-        <span class="label">TOTAL SAFRA</span>
-        <span class="value" style="background: #0d1b4c"> R$ 72.183,75 </span>
+        <span class="label">TOTAL <%= banco.banco.toUpperCase() %></span>
+        <span class="value" style="background: <%= banco.cor %>">
+          <%= formatarMoeda(banco.total) %>
+        </span>
       </div>
     </div>
-
-    <div class="bank-block">
-      <div class="bank-header" style="background: #ec7000">
-        <div class="brand">
-          <span>Itaú</span>
-        </div>
-        <div class="period">📅 SEMANA DE 20/07 A 24/07/2026</div>
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>📄 Descrição</th>
-            <th>📅 Data</th>
-            <th class="col-valor">💲 Valor</th>
-            <th>🏷️ Classificação</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>DARF COFINS</td>
-            <td class="col-data">24/07/2026</td>
-            <td class="col-valor">R$ 39.808,74</td>
-            <td class="col-class">COFINS</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="total-row">
-        <span class="label">TOTAL ITAÚ</span>
-        <span class="value" style="background: #ec7000"> R$ 39.808,74 </span>
-      </div>
-    </div>
+    <% }); %>
   </body>
 </html>
